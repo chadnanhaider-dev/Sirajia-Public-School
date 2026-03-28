@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet">
+  <!-- Shield Background -->
+  <path d="M200 30 L280 60 L280 200 Q280 300 200 380 Q120 300 120 200 L120 60 Z" fill="none" stroke="#D4AF37" stroke-width="4" opacity="0.7"/>
+  
+  <!-- Book -->
+  <rect x="130" y="140" width="140" height="100" rx="8" fill="#1a3a52" stroke="#D4AF37" stroke-width="2"/>
+  <path d="M145 145 L195 145 L195 235 L145 235" fill="#D4AF37" opacity="0.3"/>
+  
+  <!-- Book Pages -->
+  <line x1="145" y1="155" x2="255" y2="155" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+  <line x1="145" y1="170" x2="255" y2="170" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+  <line x1="145" y1="185" x2="255" y2="185" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+  <line x1="145" y1="200" x2="255" y2="200" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+  <line x1="145" y1="215" x2="255" y2="215" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+  
+  <!-- Graduation Cap -->
+  <rect x="160" y="85" width="80" height="50" fill="#1a3a52" stroke="#D4AF37" stroke-width="2"/>
+  <polygon points="200,85 140,65 260,65" fill="#D4AF37"/>
+  <circle cx="200" cy="85" r="8" fill="#FFD700"/>
+  
+  <!-- Torch/Flame -->
+  <circle cx="200" cy="35" r="12" fill="#FFD700"/>
+  <polygon points="200,25 194,40 206,40" fill="#FFA500"/>
+  
+  <!-- Flame rays -->
+  <line x1="180" y1="25" x2="170" y2="20" stroke="#FFD700" stroke-width="2"/>
+  <line x1="220" y1="25" x2="230" y2="20" stroke="#FFD700" stroke-width="2"/>
+  <line x1="175" y1="40" x2="165" y2="45" stroke="#FFD700" stroke-width="2"/>
+  <line x1="225" y1="40" x2="235" y2="45" stroke="#FFD700" stroke-width="2"/>
+  
+  <!-- Side shields -->
+  <path d="M110 120 L120 140 L120 200 Q120 240 140 270" fill="none" stroke="#D4AF37" stroke-width="2" opacity="0.6"/>
+  <path d="M290 120 L280 140 L280 200 Q280 240 260 270" fill="none" stroke="#D4AF37" stroke-width="2" opacity="0.6"/>
+  
+  <!-- School Text -->
+  <text x="200" y="320" font-family="Georgia, serif" font-size="32" font-weight="bold" text-anchor="middle" fill="#1a3a52">
+    SIRAJIA
+  </text>
+  <text x="200" y="355" font-family="Georgia, serif" font-size="32" font-weight="bold" text-anchor="middle" fill="#1a3a52">
+    PUBLIC SCHOOL
+  </text>
+  
+  <!-- Motto -->
+  <text x="200" y="390" font-family="Georgia, serif" font-size="16" text-anchor="middle" fill="#D4AF37" letter-spacing="3">
+    KNOWLEDGE • INTEGRITY • EXCELLENCE
+  </text>
+  
+  <!-- Stars -->
+  <polygon points="170,365 173,373 182,373 175,378 178,387 170,382 162,387 165,378 158,373 167,373" fill="#D4AF37"/>
+  <polygon points="230,365 233,373 242,373 235,378 238,387 230,382 222,387 225,378 218,373 227,373" fill="#D4AF37"/>
+</svg>

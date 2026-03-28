@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School & College - Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- LOGIN PAGE -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="school-logo-img"><img src="logo.svg" alt="School Logo"></div>
+                <h1>Sirajia Public School</h1>
+                <p>Management System</p>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form class="login-form" id="loginForm" style="display: block;">
+                <div class="form-group-login">
+                    <label for="email"><i class="fas fa-envelope"></i> Email or Username</label>
+                    <input type="text" id="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group-login">
+                    <label for="password"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                    <span class="password-toggle" id="passwordToggle"><i class="fas fa-eye"></i></span>
+                </div>
+                <div class="form-group-login checkbox">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">Remember me</label>
+                </div>
+                <button type="submit" class="login-btn">Sign In</button>
+            </form>
+
+            <!-- SIGNUP FORM -->
+            <form class="signup-form" id="signupForm" style="display: none;">
+                <div class="form-group-login">
+                    <label for="signup-name"><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="signup-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group-login">
+                    <label for="signup-email"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="signup-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group-login">
+                    <label for="signup-password"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="signup-password" placeholder="Create a password (min 6 chars)" required>
+                    <span class="password-toggle" id="signupPasswordToggle"><i class="fas fa-eye"></i></span>
+                </div>
+                <div class="form-group-login">
+                    <label for="signup-confirm"><i class="fas fa-lock"></i> Confirm Password</label>
+                    <input type="password" id="signup-confirm" placeholder="Confirm your password" required>
+                    <span class="password-toggle" id="signupConfirmToggle"><i class="fas fa-eye"></i></span>
+                </div>
+                <button type="submit" class="login-btn">Create Account</button>
+            </form>
+
+            <div class="login-footer">
+                <div class="toggle-forms">
+                    <p id="toggleLoginText">Don't have an account? <a href="#" id="toggleToSignup">Sign Up</a></p>
+                    <p id="toggleSignupText" style="display: none;">Already have an account? <a href="#" id="toggleToLogin">Sign In</a></p>
+                </div>
+                <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+            </div>
+
+            <div class="demo-credentials">
+                <p><strong>Demo Login:</strong> admin@school.com | password123</p>
+            </div>
+        </div>
+        <div class="login-background"></div>
+    </div>
+
+    <!-- MAIN APP (Hidden until login) -->
+    <div class="app-wrapper" id="appWrapper" style="display: none;">
+        <!-- Main Header Section (at top level) -->
+        <header class="main-header-wrapper">
+            <div class="header-logo"><img src="logo.svg" alt="Sirajia School Logo"></div>
+            <h1 class="school-name-wrapper">Sirajia Public School</h1>
+            <p class="school-address-wrapper">Near Jama Masjid Khanqah Sirajia, Kundian District Mianwali</p>
+        </header>
+
+        <!-- User Header with Profile -->
+        <div class="user-header glassmorphism">
+            <div class="header-content">
+                <div class="user-greeting">
+                    <h2>Welcome, <span id="userName">User</span> 👋</h2>
+                </div>
+                <div class="header-actions">
+                    <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Stats -->
+        <div class="dashboard-stats" id="dashboardStats">
+            <div class="stat-card">
+                <div class="stat-icon students"><i class="fas fa-graduation-cap"></i></div>
+                <div class="stat-content">
+                    <h3>Total Students</h3>
+                    <p class="stat-number">1,245</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon teachers"><i class="fas fa-chalkboard-user"></i></div>
+                <div class="stat-content">
+                    <h3>Teachers</h3>
+                    <p class="stat-number">45</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon classes"><i class="fas fa-book"></i></div>
+                <div class="stat-content">
+                    <h3>Classes</h3>
+                    <p class="stat-number">28</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon results"><i class="fas fa-chart-bar"></i></div>
+                <div class="stat-content">
+                    <h3>Exam Results</h3>
+                    <p class="stat-number">92%</p>
+                </div>
+            </div>
+        </div>
+
+    <div class="app-container">
+        <!-- Navigation Menu -->
+        <nav class="top-nav glassmorphism">
+            <ul class="menu-bar">
+                <li><button class="nav-btn active" data-target="intro">Introduction</button></li>
+                <li><button class="nav-btn" data-target="teachers">Teachers</button></li>
+                <li><button class="nav-btn" data-target="students">Students</button></li>
+                <li><button class="nav-btn" data-target="classes">Classes</button></li>
+                <li><button class="nav-btn" data-target="exams">Exams</button></li>
+                <li><button class="nav-btn" data-target="reports">Reports</button></li>
+                <li><button class="nav-btn" data-target="result-card">Result Card</button></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-area glassmorphism">
+
+            <!-- Intro Section -->
+            <section id="intro" class="section-content active">
+                <h2>School Introduction <span class="icon">🏫</span></h2>
+                <div class="intro-content">
+                    <p>Welcome to Sirajia Public School! Our school is dedicated to providing the best education and
+                        high moral training for children.</p>
+                    <p>Here, education is imparted according to modern requirements so that children can confidently
+                        face the challenges of the future.</p>
+                </div>
+            </section>
+
+            <!-- Teachers Section -->
+            <section id="teachers" class="section-content">
+                <h2>Teacher Entry Form <span class="icon">👨‍🏫</span></h2>
+                <form class="data-form">
+                    <div class="form-group">
+                        <label>Teacher's Name:</label>
+                        <input type="text" placeholder="Enter name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject:</label>
+                        <input type="text" placeholder="Subject name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CNIC Number:</label>
+                        <input type="tel" placeholder="Enter CNIC Number">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number:</label>
+                        <input type="tel" placeholder="Enter phone number">
+                    </div>
+                    <button type="submit" class="submit-btn">Save Data</button>
+                </form>
+            </section>
+
+            <!-- Students Section -->
+            <section id="students" class="section-content">
+                <h2>Student Entry Form <span class="icon">🎓</span></h2>
+                <form class="data-form">
+                    <div class="form-group">
+                        <label>Student's Name:</label>
+                        <input type="text" placeholder="Enter name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Father's Name:</label>
+                        <input type="text" placeholder="Enter father's name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Class:</label>
+                        <input type="text" placeholder="Select class" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Save Data</button>
+                </form>
+            </section>
+
+            <!-- Classes Section -->
+            <section id="classes" class="section-content">
+                <h2>Class Entry <span class="icon">📚</span></h2>
+                <form class="data-form">
+                    <div class="form-group">
+                        <label>Class Name:</label>
+                        <input type="text" placeholder="Example: 10th, 9th" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Section:</label>
+                        <input type="text" placeholder="Enter section (A, B)">
+                    </div>
+                    <button type="submit" class="submit-btn">Save Data</button>
+                </form>
+            </section>
+
+            <!-- Exams Section -->
+            <section id="exams" class="section-content">
+                <h2>Exams <span class="icon">📝</span></h2>
+                <form class="data-form">
+                    <div class="form-group">
+                        <label>Exam Name:</label>
+                        <input type="text" placeholder="Example: Mid-term, Final" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Start Date:</label>
+                        <input type="date" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Save Schedule</button>
+                </form>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="section-content">
+                <h2>Reports <span class="icon">📊</span></h2>
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <h3>Attendance Report</h3>
+                        <button class="view-btn" onclick="openReportModal('attendance')">View</button>
+                    </div>
+                    <div class="report-card">
+                        <h3>Fee Report</h3>
+                        <button class="view-btn" onclick="openReportModal('fee')">View</button>
+                    </div>
+                    <div class="report-card">
+                        <h3>Results Report</h3>
+                        <button class="view-btn" onclick="openReportModal('results')">View</button>
+                    </div>
+                </div>
+
+                <!-- Report Modal -->
+                <div id="reportModal" class="report-modal" style="display: none;">
+                    <div class="report-modal-content">
+                        <!-- Form Side -->
+                        <div class="form-side">
+                            <h3>Enter Report Data</h3>
+                            <form class="report-form" id="reportForm">
+                                <div class="form-group">
+                                    <label>Student Name:</label>
+                                    <input type="text" placeholder="Enter student name" id="reportStudentName">
+                                </div>
+                                <div class="form-group">
+                                    <label>Class:</label>
+                                    <input type="text" placeholder="Enter class" id="reportClass">
+                                </div>
+                                <div class="form-group">
+                                    <label>Attendance (%):</label>
+                                    <input type="number" placeholder="0" id="reportAttendance" step="0.1">
+                                </div>
+                                <div class="form-group">
+                                    <label>Fee Status:</label>
+                                    <select id="reportFeeStatus">
+                                        <option>Paid</option>
+                                        <option>Pending</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Fee Amount:</label>
+                                    <input type="number" placeholder="0" id="reportFeeAmount" step="0.01">
+                                </div>
+                                <button type="button" class="submit-btn" onclick="generateReport()">Generate Report</button>
+                                <button type="button" class="cancel-btn" onclick="closeReportModal()">Close</button>
+                            </form>
+                        </div>
+
+                        <!-- View Side -->
+                        <div class="view-side">
+                            <h3>Report View</h3>
+                            <div class="report-view" id="reportView">
+                                <p>Fill the form and click "Generate Report" to see details here.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Result Card Section -->
+            <section id="result-card" class="section-content">
+                <div class="result-card-wrapper">
+                    <div class="result-header">
+                        <div class="header-with-logo">
+                            <div class="header-logo-result"><img src="logo.svg" alt="School Logo"></div>
+                            <div class="header-text">
+                                <h2>Sirajia Public School</h2>
+                                <h3>Detailed Marks Certificate (Result Card)</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-body">
+                        <div class="student-info-grid">
+                            <div class="info-item"><strong>Student Name:</strong> Muhammad Ali</div>
+                            <div class="info-item"><strong>Father's Name:</strong> Ahmad Khan</div>
+                            <div class="info-item"><strong>Class:</strong> 10th (Science)</div>
+                            <div class="info-item"><strong>Section:</strong> A</div>
+                            <div class="info-item"><strong>Roll Number:</strong> 45</div>
+                            <div class="info-item"><strong>Registration No:</strong> REG-2026-1045</div>
+                            <div class="info-item"><strong>Exam:</strong> Annual 2026</div>
+                        </div>
+
+                        <table class="marks-table">
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Total Marks</th>
+                                    <th>Obtained Marks</th>
+                                    <th>Percentage</th>
+                                    <th>Grade</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Mathematics</td>
+                                    <td>100</td>
+                                    <td>92</td>
+                                    <td>92%</td>
+                                    <td>A+</td>
+                                </tr>
+                                <tr>
+                                    <td>English</td>
+                                    <td>100</td>
+                                    <td>78</td>
+                                    <td>78%</td>
+                                    <td>B</td>
+                                </tr>
+                                <tr>
+                                    <td>Science</td>
+                                    <td>100</td>
+                                    <td>85</td>
+                                    <td>85%</td>
+                                    <td>A</td>
+                                </tr>
+                                <tr>
+                                    <td>Islamiat</td>
+                                    <td>50</td>
+                                    <td>45</td>
+                                    <td>90%</td>
+                                    <td>A+</td>
+                                </tr>
+                                <tr class="total-row">
+                                    <td>Total:</td>
+                                    <td>350</td>
+                                    <td>300</td>
+                                    <td><strong>85.71%</strong></td>
+                                    <td>A</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="result-footer">
+                            <div class="status-box">
+                                <p><strong>Final Result:</strong> <span class="pass-text">Pass</span></p>
+                                <p><strong>Position:</strong> 1st</p>
+                            </div>
+                            <div class="signature-box">
+                                <p>_____________________</p>
+                                <p>Principal's Signature</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="print-action">
+                    <button class="print-btn" onclick="window.print()">Print Card 🖨️</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    </div> <!-- Close appWrapper -->
+
+    <script src="script.js"></script>
+</body>
+</html>
